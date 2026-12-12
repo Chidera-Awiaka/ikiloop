@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ikiloop Access · Accessibility fixes for online stores</title>
+<meta name="description" content="Free accessibility scan for your Shopify store. We fix the real code: no overlay widgets. ADA + European Accessibility Act. Fix Sprint from $490.">
+<meta property="og:title" content="Ikiloop Access · Is your store blocking customers?">
+<meta property="og:description" content="Free 20-second accessibility scan. Real code fixes, no overlays.">
+<meta property="og:url" content="https://ikiloop.vercel.app/access/">
+<meta name="theme-color" content="#14110F">
+<link rel="canonical" href="https://ikiloop.vercel.app/access/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+:root{--washi:#F3EEE3;--sumi:#14110F;--ash:#5C564E;--line:#D9D1C2;--ember:#C2410C;--on-ember:#fff;--panel:#FBF8F2;--ok:#1F7A4A;--warn:#A15C00;--bad:#B42318;
+--display:"Unbounded",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Martian Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--washi:#14110F;--sumi:#ECE6DA;--ash:#B3ABA0;--line:#2F2A25;--ember:#FF6B1F;--on-ember:#14110F;--panel:#1C1815;--ok:#5FD196;--warn:#F2B45A;--bad:#FF8A80;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--washi);color:var(--sumi);font:17px/1.55 var(--body)}
+a{color:inherit;text-underline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--sumi);color:var(--washi);padding:10px 14px;border-radius:8px;z-index:20}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:600 clamp(2rem,6.4vw,3.6rem)/1.05 var(--display);letter-spacing:-.02em}
+h2{font:600 clamp(1.5rem,4vw,2.3rem)/1.1 var(--display);letter-spacing:-.01em;margin-bottom:14px}
+h3{font:700 1.08rem var(--body);margin-bottom:4px}
+p{margin:0 0 10px}.muted{color:var(--ash)}
+.eyebrow{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ember);margin-bottom:12px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font:600 1.05rem var(--display);text-decoration:none}.logo b{color:var(--ember);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid var(--sumi);background:var(--sumi);color:var(--washi);font:700 1rem var(--body);text-decoration:none;cursor:pointer}
+.btn.ember{background:var(--ember);border-color:var(--ember);color:var(--on-ember)}
+.btn.ghost{background:transparent;color:var(--sumi)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:.9rem}
+.btn[disabled]{opacity:.6;cursor:progress}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+.hero{padding:52px 0 60px}
+.lead{font-size:1.18rem;max-width:40ch;margin:18px 0 26px;color:var(--ash)}
+.scan{display:flex;gap:10px;flex-wrap:wrap;max-width:620px}
+.scan label{flex-basis:100%;font-weight:700;font-size:.9rem}
+.scan input{flex:1 1 260px;min-height:52px;font:500 1.05rem var(--body);padding:0 16px;border-radius:12px;border:1.5px solid var(--sumi);background:var(--panel);color:var(--sumi)}
+.fine{font-size:.85rem;color:var(--ash);margin-top:10px}
+#result{margin-top:26px;max-width:760px}
+.sum{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px;border:1.5px solid var(--sumi);border-radius:16px;background:var(--panel)}
+.score{font:600 2.6rem/1 var(--display)}
+.iss{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;background:var(--panel)}
+.iss summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:700}
+.pill{font:500 .7rem var(--mono);text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid currentColor}
+.critical{color:var(--bad)}.serious{color:var(--warn)}.moderate{color:var(--ash)}
+code{font:400 .78rem/1.5 var(--mono);display:block;white-space:pre-wrap;word-break:break-all;background:var(--washi);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px}
+.grid{display:grid;gap:14px}
+@media (min-width:780px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat{font:600 2.2rem/1 var(--display);color:var(--ember)}
+.src{font-size:.8rem;color:var(--ash);margin-top:8px}
+.price{font:600 2.3rem/1 var(--display);margin:8px 0}.price s{font:400 1rem var(--body);color:var(--ash);margin-left:6px}
+.plan ul{padding-left:18px;margin:12px 0 18px}.plan li{margin-bottom:4px}
+.plan.best{border:2px solid var(--ember)}
+.tag{display:inline-block;font:500 .7rem var(--mono);text-transform:uppercase;color:var(--ember);margin-bottom:6px}
+.vs{width:100%;border-collapse:collapse;font-size:.95rem}
+.vs th,.vs td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.vs th{font:500 .72rem var(--mono);text-transform:uppercase;color:var(--ash)}
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+details.faq summary{font-weight:700;cursor:pointer}details.faq p{margin-top:8px}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);background:var(--panel);color:var(--sumi)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg{padding:24px;display:grid;gap:12px}
+.dlg label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:700}
+.dlg input,.dlg select,.dlg textarea{font:400 1rem var(--body);padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--washi);color:var(--sumi);width:100%}
+.note{font-size:.88rem;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
+.err{color:var(--bad);font-size:.9rem;min-height:1em;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{padding:30px 0 50px;font-size:.88rem;color:var(--ash)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="#main">Ikiloop <b>Access</b></a><button class="btn sm" type="button" data-plan="sprint">Book a Fix Sprint</button></div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">For Shopify stores selling to the US + EU</p>
+  <h1>Is your store blocking customers who can't use a mouse?</h1>
+  <p class="lead">Free 20-second scan. Then we fix the real code in your theme. No overlay widgets, no "AI compliance" badges.</p>
+  <form class="scan" id="scanForm" role="search" aria-label="Scan a store">
+    <label for="url">Your store address</label>
+    <input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" required maxlength="300">
+    <button class="btn ember" id="scanBtn" type="submit">Scan my store</button>
+  </form>
+  <p class="fine">Checks your homepage for 14 common failures. Automated checks find some problems, not all, so a full audit includes keyboard and screen-reader testing.</p>
+  <div id="result" aria-live="polite"></div>
+</div></section>
+
+<section aria-labelledby="why-h"><div class="wrap">
+  <p class="eyebrow">Why now</p>
+  <h2 id="why-h">Two laws, one trend, and one widget that didn't work.</h2>
+  <div class="grid g3">
+    <div class="card"><div class="stat">5,114</div><p>US digital accessibility lawsuits in 2025. 70% hit online stores, and 64% hit companies under $25M revenue.</p><p class="src"><a href="https://info.usablenet.com/2025-year-end-digital-accessibility-lawsuit-report-plain-text">UsableNet 2025 year-end report</a></p></div>
+    <div class="card"><div class="stat">28 Jun 2025</div><p>The European Accessibility Act now covers stores selling to EU shoppers, including stores based outside the EU.</p><p class="src"><a href="https://accessible.org/does-eaa-apply-shopify-stores/">accessible.org</a></p></div>
+    <div class="card"><div class="stat">$1M</div><p>FTC order against a popular overlay widget for claiming it could make any site compliant. 1,416 sites with widgets were still sued in 2025.</p><p class="src"><a href="https://ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million">FTC, April 2025</a></p></div>
+  </div>
+</div></section>
+
+<section aria-labelledby="how-h"><div class="wrap">
+  <p class="eyebrow">Fix Sprint · 7 days</p>
+  <h2 id="how-h">We fix the five pages where your money is made.</h2>
+  <div class="grid g3">
+    <div class="card"><h3>1. Audit</h3><p class="muted">Automated scan plus hands-on keyboard and screen-reader testing on home, collection, product, cart and search.</p></div>
+    <div class="card"><h3>2. Fix</h3><p class="muted">We edit your theme (collaborator access, never your password): labels, alt text, focus, contrast, menus, carousels, forms.</p></div>
+    <div class="card"><h3>3. Prove</h3><p class="muted">Before/after report, a published accessibility statement, and a list of anything that needs an app developer.</p></div>
+  </div>
+  <table class="vs" style="margin-top:24px">
+    <caption class="sr">How Ikiloop Access compares</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Overlay widget</th><th scope="col">Typical audit firm</th><th scope="col">Ikiloop Access</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Changes your code</th><td>No, paints on top</td><td>No, report only</td><td><b>Yes</b></td></tr>
+      <tr><th scope="row">Price</th><td>Monthly, forever</td><td>$1,250-$2,750 for the report (<a href="https://accessible.org/how-much-digital-accessibility-audit-cost/">source</a>)</td><td><b>$490</b> report + fixes</td></tr>
+      <tr><th scope="row">Proof you can show</th><td>A badge</td><td>A PDF</td><td>Before/after scans + statement</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="pricing" aria-labelledby="price-h"><div class="wrap">
+  <p class="eyebrow">Pricing · USD</p>
+  <h2 id="price-h">Fixed prices. You know the cost before we start.</h2>
+  <div class="grid g3">
+    <div class="card plan"><span class="tag">Free</span><h3>Quick scan</h3><div class="price">$0</div><ul><li>14 automated checks</li><li>Plain-English fixes</li><li>Your result stays on your screen</li></ul><a class="btn ghost" style="width:100%" href="#main">Scan now</a></div>
+    <div class="card plan best"><span class="tag">Founding price · first 10 stores</span><h3>Fix Sprint</h3><div class="price">$490<s>$790</s></div><ul><li>5 key page types audited + fixed</li><li>Keyboard + screen-reader testing</li><li>Accessibility statement</li><li>Before/after report</li><li>Done in 7 days or 50% back</li></ul><button class="btn ember" style="width:100%" type="button" data-plan="sprint">Book a Fix Sprint</button></div>
+    <div class="card plan"><span class="tag">After a sprint</span><h3>Care plan</h3><div class="price">$49<s style="text-decoration:none">/month</s></div><ul><li>Monthly rescans of new pages</li><li>Up to 1 hour of fixes a month</li><li>Quarterly report</li><li>Cancel any time</li></ul><button class="btn ghost" style="width:100%" type="button" data-plan="care">Add care plan</button></div>
+  </div>
+</div></section>
+
+<section aria-labelledby="faq-h"><div class="wrap" style="max-width:760px">
+  <p class="eyebrow">Straight answers</p>
+  <h2 id="faq-h">Questions owners ask</h2>
+  <details class="faq"><summary>Will this make my store 100% compliant or lawsuit-proof?</summary><p>No one can honestly promise that, and anyone who does is selling you a badge. We fix the problems that block real customers and that show up most in complaints, and we give you proof of the work. That's the strongest position you can be in.</p></details>
+  <details class="faq"><summary>I already got a demand letter. Can you help?</summary><p>Talk to a lawyer about the letter itself. We're not lawyers and don't give legal advice. We can start fixing the site right away and give your lawyer a dated report of what was fixed.</p></details>
+  <details class="faq"><summary>Do I need to give you my password?</summary><p>No. You add us as a collaborator in Shopify and remove us when we're done. We work on a copy of your theme and publish only when you approve.</p></details>
+  <details class="faq"><summary>What about my apps and checkout?</summary><p>Shopify runs checkout. Third-party apps (reviews, pop-ups, chat) are listed in your report with what to ask the app maker. We fix your theme code.</p></details>
+  <details class="faq"><summary>Not on Shopify?</summary><p>WooCommerce, Wix and Squarespace stores: book anyway and tell us. We'll confirm before you pay.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">Ikiloop Access by <a href="/">Ikiloop</a>, an independent studio in Ontario, Canada. We fix websites; we don't give legal advice. Scan results are automated and partial.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <form class="dlg" id="form" novalidate>
+    <h2 id="dlg-h" style="font-size:1.4rem;margin:0">Book a Fix Sprint</h2>
+    <p class="muted" id="dlg-sub" style="margin:0">$490 founding price. We reply within one business day.</p>
+    <label>Store address <input name="store" required maxlength="200" inputmode="url" placeholder="yourstore.com"></label>
+    <label>Your email <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Platform <select name="platform"><option>Shopify</option><option>WooCommerce</option><option>Wix</option><option>Squarespace</option><option>Other</option></select></label>
+    <label>What's going on? <select name="reason"><option>Being proactive</option><option>Got a demand letter or lawsuit</option><option>Selling into the EU</option><option>A customer complained</option></select></label>
+    <label>Anything else <span class="muted" style="font-weight:400">(optional)</span><textarea name="note" rows="2" maxlength="280"></textarea></label>
+    <input class="sr" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="muted" style="font-size:.8rem;margin:0">We use this only to reply about your store. Ask us any time to delete it.</p>
+    <p class="err" id="err" role="alert"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ember" id="go" type="submit">Continue</button><button class="btn ghost" type="button" id="close">Cancel</button></div>
+  </form>
+  <div class="dlg" id="done" hidden>
+    <h2 style="font-size:1.4rem;margin:0">Got it ✓</h2>
+    <p id="done-msg"></p>
+    <div id="pay"></div>
+    <button class="btn ghost" type="button" id="close2">Close</button>
+  </div>
+</dialog>
+
+<script>
+/* Checkout: paste Stripe Payment Link URLs (test links start https://buy.stripe.com/test_). Empty = we email an invoice after confirming scope. */
+var PAY={sprint:"",care:""};
+var SB='https://yiwpykzyjalkabosqlrd.supabase.co/rest/v1/',KEY='sb_publishable_5h5g_44w4IPl2GVFf9iFmw_uKTCw9gL';
+var lastScan=null;
+var FAIL={lang:'Page language not set',title:'Page title missing',zoom:'Zoom is blocked',"img-alt":'Images missing alt text',"link-name":'Links with no name',"button-name":'Buttons with no name',label:'Form fields without labels',"frame-title":'Embedded frames without titles',h1:'No main heading',"heading-order":'Headings skip levels',"dup-id":'Duplicate IDs',tabindex:'Forced tab order',autoplay:'Media autoplays with sound',skip:'No skip-to-content link'};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+document.getElementById('scanForm').addEventListener('submit',function(e){
+  e.preventDefault();var u=document.getElementById('url').value.trim(),out=document.getElementById('result'),b=document.getElementById('scanBtn');
+  if(!u){out.innerHTML='<p class="err">Type your store address first.</p>';return}
+  b.disabled=true;b.textContent='Scanning...';out.innerHTML='<p class="muted">Checking your homepage...</p>';
+  fetch('/api/scan?url='+encodeURIComponent(u)).then(function(r){return r.json()}).then(function(d){
+    if(d.error){out.innerHTML='<p class="err">'+esc(d.error)+'</p>';return}
+    lastScan=d;var crit=d.issues.filter(function(i){return i.impact==='critical'}).length,total=d.issues.length,checks=total+d.passed.length;
+    var h='<div class="sum"><div><div class="score">'+(checks-total)+'/'+checks+'</div><div class="muted">checks passed</div></div><div style="flex:1;min-width:220px"><b>'+esc(new URL(d.url).hostname)+'</b><p style="margin:4px 0 0">'+(total?total+' problem type'+(total>1?'s':'')+' found'+(crit?', '+crit+' critical':'')+'.':'No problems found by the quick scan. A manual check still finds issues on most stores.')+'</p></div>'+(total?'<button class="btn ember" type="button" data-plan="sprint">Fix these for me</button>':'')+'</div>';
+    if(d.overlay)h+='<p class="note" style="margin-top:10px">We spotted an overlay widget on this page. Widgets don\'t fix the code underneath; 1,416 sites using one were still sued in 2025.</p>';
+    d.issues.forEach(function(i){h+='<details class="iss"><summary><span class="pill '+i.impact+'">'+i.impact+'</span>'+esc(FAIL[i.id]||i.title)+' <span class="muted">('+i.count+')</span></summary><p style="margin-top:8px">'+esc(i.fix)+'</p>'+i.examples.map(function(x){return '<code>'+esc(x)+'</code>'}).join('')+'</details>'});
+    if(d.passed.length)h+='<p class="fine">Passed: '+d.passed.map(esc).join(' · ')+'</p>';
+    out.innerHTML=h;bind(out);
+  }).catch(function(){out.innerHTML='<p class="err">The scanner could not be reached. Try again in a minute.</p>'})
+  .finally(function(){b.disabled=false;b.textContent='Scan my store'});
+});
+
+var dlg=document.getElementById('dlg'),form=document.getElementById('form'),plan='sprint';
+var PLANS={sprint:['Book a Fix Sprint','$490 founding price. We reply within one business day.'],care:['Add the care plan','$49/month after a Fix Sprint. Cancel any time.']};
+function bind(root){root.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){
+  plan=b.dataset.plan;document.getElementById('dlg-h').textContent=PLANS[plan][0];document.getElementById('dlg-sub').textContent=PLANS[plan][1];
+  form.hidden=false;document.getElementById('done').hidden=true;document.getElementById('err').textContent='';
+  if(lastScan&&!form.store.value)form.store.value=new URL(lastScan.url).hostname;
+  dlg.showModal();(form.store.value?form.email:form.store).focus();
+})})}
+bind(document);
+document.getElementById('close').onclick=document.getElementById('close2').onclick=function(){dlg.close()};
+
+form.addEventListener('submit',function(e){
+  e.preventDefault();var err=document.getElementById('err');if(form.website.value)return;
+  var d={plan:plan,store:form.store.value.trim(),email:form.email.value.trim(),platform:form.platform.value,reason:form.reason.value,note:form.note.value.trim()||null,
+    scan_issues:lastScan?lastScan.issues.length:null};
+  if(!d.store||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){err.textContent='Add your store address and a valid email.';return}
+  var btn=document.getElementById('go');btn.disabled=true;btn.textContent='Sending...';
+  fetch(SB+'ax_leads',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)})
+  .then(function(r){if(!r.ok)throw 0;done(d)}).catch(function(){err.textContent="Couldn't send. Check your connection and try again."})
+  .finally(function(){btn.disabled=false;btn.textContent='Continue'});
+});
+function done(d){
+  form.hidden=true;document.getElementById('done').hidden=false;
+  document.getElementById('done-msg').textContent='We will email '+d.email+' within one business day to confirm scope for '+d.store+'.';
+  var pay=document.getElementById('pay');pay.innerHTML='';
+  if(PAY[d.plan]){var a=document.createElement('a');a.className='btn ember';a.href=PAY[d.plan];a.rel='noopener';a.textContent='Pay now to lock your slot';pay.appendChild(a)}
+  else{var p=document.createElement('p');p.className='note';p.textContent='No payment yet. You pay by card once we confirm what we will fix.';pay.appendChild(p)}
+}
+</script>
+</body>
+</html>
